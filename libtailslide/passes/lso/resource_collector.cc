@@ -81,15 +81,11 @@ bool LSOResourceVisitor::visit(LSLEventHandler *handler) {
   // pick up local declarations
   visitChildren(handler);
   _mCurrentFunc = nullptr;
-  // figure out the LSO event handler index for this handler name
-  for(uint32_t handler_idx=LSOH_STATE_ENTRY; handler_idx<LSOH_MAX; ++handler_idx) {
-    if (!strcmp(sym->getName(), LSO_HANDLER_NAMES[handler_idx])) {
-      handler_sym_data->index = handler_idx;
-      // register the state as having this handler as well
-      _mCurrentState->handlers.insert((LSOHandlerType)handler_idx);
-    }
-  }
+  // the LSO event handler index is the event's position in builtins.txt
+  handler_sym_data->index = sym->getEventIndex();
   assert(handler_sym_data->index);
+  // register the state as having this handler as well
+  _mCurrentState->handlers.insert((LSOHandlerType)handler_sym_data->index);
   return false;
 }
 

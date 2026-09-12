@@ -68,94 +68,9 @@ const int32_t LSO_REGISTER_OFFSETS[LREG_MAX + 1] = {
   100, // end of registers
 };
 
-typedef enum : uint8_t {
-  LSOH_INVALID = 0,
-  LSOH_STATE_ENTRY = 1,
-  LSOH_STATE_EXIT = 2,
-  LSOH_TOUCH_START = 3,
-  LSOH_TOUCH = 4,
-  LSOH_TOUCH_END = 5,
-  LSOH_COLLISION_START = 6,
-  LSOH_COLLISION = 7,
-  LSOH_COLLISION_END = 8,
-  LSOH_LAND_COLLISION_START = 9,
-  LSOH_LAND_COLLISION = 10,
-  LSOH_LAND_COLLISION_END = 11,
-  LSOH_TIMER = 12,
-  LSOH_LISTEN = 13,
-  LSOH_REZ = 14,
-  LSOH_SENSOR = 15,
-  LSOH_NO_SENSOR = 16,
-  LSOH_CONTROL = 17,
-  LSOH_MONEY = 18,
-  LSOH_EMAIL = 19,
-  LSOH_AT_TARGET = 20,
-  LSOH_NOT_AT_TARGET = 21,
-  LSOH_AT_ROT_TARGET = 22,
-  LSOH_NOT_AT_ROT_TARGET = 23,
-  LSOH_RTPERMISSIONS = 24,
-  LSOH_CHANGED = 25,
-  LSOH_ATTACH = 26,
-  LSOH_DATASERVER = 27,
-  LSOH_LINK_MESSAGE = 28,
-  LSOH_MOVING_START = 29,
-  LSOH_MOVING_END = 30,
-  LSOH_OBJECT_REZ = 31,
-  LSOH_REMOTE_DATA = 32,
-  LSOH_HTTP_RESPONSE = 33,
-  LSOH_HTTP_REQUEST = 34,
-  // These are guesses, based on when the events were added,
-  // we don't know their real enum values.
-  LSOH_TRANSACTION_RESULT = 35,
-  LSOH_PATH_UPDATE = 36,
-  LSOH_EXPERIENCE_PERMISSIONS = 37,
-  LSOH_EXPERIENCE_PERMISSIONS_DENIED = 38,
-  LSOH_LINKSET_DATA = 39,
-  LSOH_MAX = 40,
-} LSOHandlerType;
-
-const char * const LSO_HANDLER_NAMES[LSOH_MAX] = {
-  "",
-  "state_entry",  // LSOH_STATE_ENTRY
-  "state_exit",  // LSOH_STATE_EXIT
-  "touch_start",  // LSOH_TOUCH_START
-  "touch",  // LSOH_TOUCH
-  "touch_end",  // LSOH_TOUCH_END
-  "collision_start",  // LSOH_COLLISION_START
-  "collision",  // LSOH_COLLISION
-  "collision_end",  // LSOH_COLLISION_END
-  "land_collision_start",  // LSOH_LAND_COLLISION_START
-  "land_collision",  // LSOH_LAND_COLLISION
-  "land_collision_end",  // LSOH_LAND_COLLISION_END
-  "timer",  // LSOH_TIMER
-  "listen",  // LSOH_LISTEN
-  "on_rez",  // LSOH_REZ
-  "sensor",  // LSOH_SENSOR
-  "no_sensor",  // LSOH_NO_SENSOR
-  "control",  // LSOH_CONTROL
-  "money",  // LSOH_MONEY
-  "email",  // LSOH_EMAIL
-  "at_target",  // LSOH_AT_TARGET
-  "not_at_target",  // LSOH_NOT_AT_TARGET
-  "at_rot_target",  // LSOH_AT_ROT_TARGET
-  "not_at_rot_target",  // LSOH_NOT_AT_ROT_TARGET
-  "run_time_permissions",  // LSOH_RTPERMISSIONS
-  "changed",  // LSOH_CHANGED
-  "attach",  // LSOH_ATTACH
-  "dataserver",  // LSOH_DATASERVER
-  "link_message",  // LSOH_LINK_MESSAGE
-  "moving_start",  // LSOH_MOVING_START
-  "moving_end",  // LSOH_MOVING_END
-  "object_rez",  // LSOH_OBJECT_REZ
-  "remote_data",  // LSOH_REMOTE_DATA
-  "http_response",  // LSOH_HTTP_RESPONSE
-  "http_request",  // LSOH_HTTP_REQUEST
-  "transaction_result",  // LSOH_TRANSACTION_RESULT
-  "path_update",  // LSOH_PATH_UPDATE
-  "experience_permissions",  // LSOH_EXPERIENCE_PERMISSIONS
-  "experience_permissions_denied",  // LSOH_EXPERIENCE_PERMISSIONS_DENIED
-  "linkset_data",  // LSOH_LINKSET_DATA
-};
+// Event handlers are numbered by their position in builtins.txt, see
+// LSLSymbol::getEventIndex(). Bit (index - 1) in the event registers.
+typedef int LSOHandlerType;
 
 const uint32_t LSO_TYPE_DATA_SIZES[LST_MAX] = {
   0,  // null

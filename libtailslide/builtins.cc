@@ -105,6 +105,9 @@ void tailslide_init_builtins(const char *builtins_file) {
   char *name = nullptr;
   char *ptype = nullptr, *pname = nullptr, *tokptr = nullptr, *value = nullptr;
   int line = 0;
+  // Events are numbered by their order in the file, that's the number the
+  // handled-event bitfields use.
+  int event_index = 0;
 
   if (builtins_file) {
     fp = fopen(builtins_file, "r");
@@ -258,9 +261,11 @@ if(sscanf(value, (fmt), __VA_ARGS__) != num) { \
         }
       }
 
-      gBuiltinsSymbolTable.define(gStaticAllocator.newTracked<LSLSymbol>(
+      auto *event_sym = gStaticAllocator.newTracked<LSLSymbol>(
           gStaticAllocator.copyStr(name), str_to_type("void"), SYM_EVENT, SYM_BUILTIN, dec
-      ));
+      );
+      event_sym->setEventIndex(++event_index);
+      gBuiltinsSymbolTable.define(event_sym);
     } else {
       name = tailslide_strtok_r(nullptr, " (),", &tokptr);
 

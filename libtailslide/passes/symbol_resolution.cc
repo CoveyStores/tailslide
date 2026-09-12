@@ -125,6 +125,8 @@ bool SymbolResolutionVisitor::visit(LSLEventHandler *handler) {
     id->setSymbol(_mAllocator->newTracked<LSLSymbol>(
         id->getName(), id->getType(), SYM_EVENT, SYM_BUILTIN, handler->getLoc(), handler->getArguments()
     ));
+    // The handler's own symbol carries the event's number from the builtins
+    id->getSymbol()->setEventIndex(sym->getEventIndex());
     handler->getParent()->defineSymbol(id->getSymbol());
   } else {
     NODE_ERROR(handler, E_INVALID_EVENT, id->getName());

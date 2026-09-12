@@ -87,6 +87,11 @@ class LSLSymbol: public TrackableObject {
     bool getHasUnstructuredJumps() const { return _mHasUnstructuredJumps; }
     void setHasUnstructuredJumps(bool unstructured_jumps) { _mHasUnstructuredJumps = unstructured_jumps; }
 
+    // For events: 1-based position in builtins.txt, which is the event's
+    // number in handled-event bitfields. 0 for anything else.
+    int getEventIndex() const { return _mEventIndex; }
+    void setEventIndex(int event_index) { _mEventIndex = event_index; }
+
   private:
     const char          *_mName;
     class LSLType  *_mType;
@@ -106,6 +111,7 @@ class LSLSymbol: public TrackableObject {
     bool _mHasJumps = false;
     // if the function contains jumps that are not break-like or continue-like
     bool _mHasUnstructuredJumps = false;
+    int _mEventIndex = 0;
 };
 
 class LSLSymbolTable: public TrackableObject {

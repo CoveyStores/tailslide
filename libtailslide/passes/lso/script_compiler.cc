@@ -104,7 +104,7 @@ bool LSOScriptCompiler::visit(LSLScript *script) {
 
   // Initial current event is _always_ state_entry, even if there's no state_entry handler
   // defined! The consumer is expected to do a bitwise and against the handled events bitfield.
-  writeEventRegister(LREG_NCE, LSOH_STATE_ENTRY);
+  writeEventRegister(LREG_NCE, script->mContext->builtins->lookup("state_entry", SYM_EVENT)->getEventIndex());
   // write in what events the default state handles
   writeEventRegister(LREG_NER, pack_handled_events(&_mSymData[states->getChild(0)->getSymbol()]));
 
