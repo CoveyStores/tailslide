@@ -279,7 +279,13 @@ LSLConstant *LSLExpression::getConstantValue() {
 
 LSLConstant *LSLLValueExpression::getConstantValue() {
   if (_mIsFoldable) {
-    if (_mInGlobalContext && !_mConstantValue && getSymbol()) {
+    if (_mInGlobalContext && getSymbol()) {
+      // We don't have to be careful about lists in global context,
+      //  any constant value would just be a pointer to a previous list's data,
+      //  so we don't have to worry about the quadratic explosion nonsense of
+      //  the non-global case.
+      if (_mConstantValue)
+        return _mConstantValue;
       return getSymbol()->getInitialValue();
     }
 

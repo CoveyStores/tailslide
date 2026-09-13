@@ -25,6 +25,13 @@ SIMPLE_LINT_TEST_CASE("events.lsl")
 SIMPLE_LINT_TEST_CASE("forloops.lsl")
 SIMPLE_LINT_TEST_CASE("fpinc.lsl")
 SIMPLE_LINT_TEST_CASE("fwcheck1.lsl")
+TEST_CASE("global_list_refs.lsl") {
+  auto parser = runConformance("global_list_refs.lsl");
+  // an SAIdentifier for a list is fine under LSO semantics too, the
+  // "must have an rvalue" rule only applies within SALists.
+  parser->script->validateGlobals(false);
+  CHECK(getFilteredMessages(parser).size() == 0);
+}
 SIMPLE_LINT_TEST_CASE("hex.lsl")
 SIMPLE_LINT_TEST_CASE("illegal_cast.lsl")
 SIMPLE_LINT_TEST_CASE("irc-4.lsl")
@@ -50,6 +57,7 @@ TEST_CASE("parserstackdepth3.lsl") {
   // parser stack depth error, then syntax error due to unexpected end.
   CHECK(getFilteredMessages(parser).size() == 2);
 }
+SIMPLE_LINT_TEST_CASE("precluded_globals.lsl")
 SIMPLE_LINT_TEST_CASE("print_expression.lsl")
 TEST_CASE("print_no_shadowing.lsl") {
   auto parser = runConformance("print_no_shadowing.lsl", true);

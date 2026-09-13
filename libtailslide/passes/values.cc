@@ -141,6 +141,15 @@ bool ConstantDeterminingVisitor::visit(LSLLValueExpression *lvalue) {
     return true;
   }
 
+  // Whatever this refers to couldn't be given a value due to a type or symbol error
+  // that we've already reported, so we have no chance of one either. Say so, so nothing
+  // complains a second time about the same root cause.
+  if (symbol->getConstantPrecluded()) {
+    lvalue->setConstantValue(nullptr);
+    lvalue->setConstantPrecluded(true);
+    return true;
+  }
+
   const char *member_name = nullptr;
   if (auto *member = lvalue->getMember())
     member_name = member->getName();

@@ -92,7 +92,7 @@ bool FinalPassVisitor::visit(LSLBinaryExpression *bin_expr) {
   if (!left_cv || !right_cv)
     return true;
 
-  if (left_cv->getType() != TYPE(LST_LIST) || left_cv->getType() != TYPE(LST_LIST))
+  if (left_cv->getType() != TYPE(LST_LIST) || right_cv->getType() != TYPE(LST_LIST))
     return true;
 
   auto *left_lcv = (LSLListConstant *)left_cv;

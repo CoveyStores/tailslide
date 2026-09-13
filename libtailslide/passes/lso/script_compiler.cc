@@ -155,7 +155,9 @@ bool LSOScriptCompiler::visit(LSLGlobalVariable *glob_var) {
         _mGlobalVarManager.writePlaceholder(sym->getIType());
         return false;
       }
-    } else if (rvalue->getNodeSubType() == NODE_LIST_EXPRESSION) {
+    }
+
+    if (rvalue->getNodeSubType() == NODE_LIST_EXPRESSION) {
       // Need to do similar logic to resolve SAIdentifiers inside lists, which means
       // we can't use the existing list constant value, it might not be correct according
       // to our SAIdentifier propagation rules! Note that we can skip the "undefined rvalue"

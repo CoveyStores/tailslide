@@ -3,6 +3,10 @@
 integer s = 2;
 float minus_pi = -PI;
 rotation uninit_r;
+list gl = [1,2,3];
+// a list global may be initialized from another list global, and the value
+// propagates even though the list itself never gets inlined anywhere.
+list gl_copy = gl;
 
 default {
     state_entry() {
@@ -31,6 +35,7 @@ default {
         if ( l == [6,5,2] ) return;             // $[E20012] $[E20011]
         if ( l == [r.z, r.y, r.x] ) return;     // $[E20012] $[E20011]
         if ( l == [] ) return;                  // $[E20013]
+        if ( gl_copy == [1,2,3] ) return;       // $[E20012] $[E20011]
 
         if ( s == "hello" ) return;             // $[E20012]
         if ( s + " world" == "h" + "e" + "llo" + " wo" + "rld" ) return;    // $[E20012]
