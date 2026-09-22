@@ -216,8 +216,13 @@ class NodeReferenceUpdatingVisitor : public ASTVisitor {
         }
         upper_node = upper_node->getParent();
       }
-      if (auto *symbol = id->getSymbol())
-        symbol->addReference();
+      if (auto *symbol = id->getSymbol()) {
+        // Don't touch builtins, refcounts don't matter there and they may be used
+        // cross-thread.
+        if (symbol->getSubType() != SYM_BUILTIN) {
+          symbol->addReference();
+        }
+      }
       return false;
     };
 };
