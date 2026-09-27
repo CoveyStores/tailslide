@@ -97,11 +97,21 @@ if (TAILSLIDE_COVERAGE)
   add_link_options("-fprofile-instr-generate")
 endif()
 
+# Embed builtins.txt into a header file at configure time
+# file(READ) doesn't register a configure dependency on its own, so add one explicitly
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/builtins.txt")
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/builtins.txt" BUILTINS_HEX HEX)
+string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1, " BUILTINS_HEX_ARRAY "${BUILTINS_HEX}")
+configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/libtailslide/builtins_embedded.hh.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/builtins_embedded.hh"
+        @ONLY
+)
+
 add_library(libtailslide STATIC
         libtailslide/allocator.cc
         libtailslide/ast.cc
         libtailslide/builtins.cc
-        libtailslide/builtins_txt.cc
         libtailslide/logger.cc
         libtailslide/lslmini.cc
         libtailslide/operations.cc
@@ -131,6 +141,7 @@ target_sources(libtailslide PRIVATE
         libtailslide/allocator.hh
         libtailslide/ast.hh
         libtailslide/bitstream.hh
+        libtailslide/builtins_embedded.hh.in
         libtailslide/loctype.hh
         libtailslide/logger.hh
         libtailslide/lslmini.hh

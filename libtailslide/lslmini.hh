@@ -773,7 +773,11 @@ class LSLScript : public LSLASTNode {
     void validateGlobals(bool mono_semantics);
 };
 
+// Called once at startup, not thread-safe. Loads builtins from a file, or from
+// the copy of builtins.txt embedded in the library when `builtins_file` is null.
 void tailslide_init_builtins(const char *builtins_file);
+// Same, but from a NUL-terminated buffer in builtins.txt format.
+void tailslide_init_builtins_from_data(const char *data);
 
 }
 
