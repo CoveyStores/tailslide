@@ -80,7 +80,8 @@ pushd "$TAILSLIDE_SOURCE_DIR"
       # Note that the library is _not_ stripped!
       CFLAGS="$opts" CXXFLAGS="$opts" \
           cmake "$native_top" -DCMAKE_INSTALL_LIBDIR="$native_stage_lib" -DCMAKE_BUILD_TYPE=Release \
-          -DTAILSLIDE_BUILD_TESTS=off -DTAILSLIDE_BUILD_CLI=off -DCMAKE_INSTALL_PREFIX:PATH="${native_stage}"
+          -DTAILSLIDE_BUILD_TESTS=off -DTAILSLIDE_BUILD_CLI=off -DTAILSLIDE_SKIP_GEN=on \
+          -DCMAKE_INSTALL_PREFIX:PATH="${native_stage}"
       if [ "${is_windows}" -eq 1 ]; then
         cmake --build . --config Release
         cmake --install . --prefix "$native_stage"

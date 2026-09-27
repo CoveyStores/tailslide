@@ -22,6 +22,7 @@ option(TAILSLIDE_BUILD_FUZZER "Build Fuzzer" OFF)
 option(TAILSLIDE_SANITIZE "Use ASAN" OFF)
 option(TAILSLIDE_FUZZER_INSTRUMENTATION "Add instrumentation for libFuzzer" OFF)
 option(TAILSLIDE_COVERAGE "Track coverage data in tests" OFF)
+option(TAILSLIDE_SKIP_GEN "Skip flex/bison generation" OFF)
 
 if (MSVC)
   # So?
@@ -69,8 +70,9 @@ if (CMAKE_HOST_SYSTEM_NAME MATCHES "Darwin")
   endif()
 endif()
 
-find_package(BISON REQUIRED)
-find_package(FLEX REQUIRED)
+# Optional, the generated scanner and parser are checked in, see below.
+find_package(BISON)
+find_package(FLEX)
 
 set(EXTRA_LIBS "")
 if(UNIX AND NOT APPLE)
@@ -175,19 +177,43 @@ string(TIMESTAMP BUILD_DATE "%Y-%m-%d")
 add_definitions(-DBUILD_DATE="${BUILD_DATE}")
 add_definitions(-DVERSION="0.1dev")
 
-# Needed for Bison / Flex
-FLEX_TARGET(LSLMiniScanner libtailslide/lslmini.l ${CMAKE_CURRENT_BINARY_DIR}/lslmini.flex.cc)
-BISON_TARGET(LSLMiniParser libtailslide/lslmini.y ${CMAKE_CURRENT_BINARY_DIR}/lslmini.tab.cc)
-ADD_FLEX_BISON_DEPENDENCY(LSLMiniScanner LSLMiniParser)
+# The generated scanner and parser are checked in so that flex and bison aren't
+# hard build dependencies. When they are available, regenerate in-tree so the
+# checked-in copies stay current.
+set(LSLMINI_SCANNER libtailslide/lslmini.flex.cc)
+set(LSLMINI_PARSER libtailslide/lslmini.tab.cc)
+set(LSLMINI_PARSER_HEADER libtailslide/lslmini.tab.hh)
+if (BISON_FOUND AND FLEX_FOUND AND NOT TAILSLIDE_SKIP_GEN)
+  # Run from the source dir with relative paths so the `#line` directives in the
+  # generated files don't embed this machine's absolute paths.
+  add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/${LSLMINI_PARSER} ${CMAKE_CURRENT_SOURCE_DIR}/${LSLMINI_PARSER_HEADER}
+    COMMAND ${BISON_EXECUTABLE} --defines=${LSLMINI_PARSER_HEADER} -o ${LSLMINI_PARSER} libtailslide/lslmini.y
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libtailslide/lslmini.y
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "[BISON] Building parser with bison ${BISON_VERSION}"
+    VERBATIM
+  )
+  add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/${LSLMINI_SCANNER}
+    COMMAND ${FLEX_EXECUTABLE} -o ${LSLMINI_SCANNER} libtailslide/lslmini.l
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libtailslide/lslmini.l ${CMAKE_CURRENT_SOURCE_DIR}/${LSLMINI_PARSER_HEADER}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+    COMMENT "[FLEX] Building scanner with flex ${FLEX_VERSION}"
+    VERBATIM
+  )
+else()
+  message(STATUS "Not using flex and/or bison, using the checked-in scanner and parser")
+endif()
 
 target_include_directories(libtailslide PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
 target_include_directories(libtailslide PUBLIC libtailslide)
-target_sources(libtailslide PRIVATE ${FLEX_LSLMiniScanner_OUTPUTS} ${BISON_LSLMiniParser_OUTPUTS})
+target_sources(libtailslide PRIVATE ${LSLMINI_SCANNER} ${LSLMINI_PARSER} ${LSLMINI_PARSER_HEADER})
 
 # Suppress warning about unused yynerrs variable in Bison-generated code
 if (NOT MSVC)
   set_source_files_properties(
-    ${CMAKE_CURRENT_BINARY_DIR}/lslmini.tab.cc
+    ${LSLMINI_PARSER}
     PROPERTIES
     COMPILE_FLAGS "-Wno-unused-but-set-variable"
   )

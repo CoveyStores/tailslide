@@ -29,9 +29,9 @@ original README and credits.
 
 ## Linux & OSX
 
-`cmake`, `flex` and `bison` must be installed through your system's package manager.
-On OS X you _must_ install the Homebrew versions of `flex` and `bison` because the
-versions provided with XCode are extremely old.
+`cmake` must be installed through your system's package manager. `flex` and `bison`
+are optional. If you install them on OS X you _must_ use the Homebrew
+versions, because the versions provided with XCode are extremely old.
 
 ```bash
 git clone https://github.com/secondlife/tailslide.git
@@ -47,7 +47,7 @@ make
 Not well-supported, but possible:
 
 * Install [CMake](https://cmake.org/download/)
-* Install [Flex and Bison](https://github.com/lexxmark/winflexbison/releases) somewhere in your `PATH`
+* Optionally, install [Flex and Bison](https://github.com/lexxmark/winflexbison/releases) somewhere in your `PATH` if you want to modify the grammar
 * Install [MSVC for C++ 2022](https://visualstudio.microsoft.com/downloads/)
 
 inside the cloned repo:
