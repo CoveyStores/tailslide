@@ -441,7 +441,7 @@ class BitStream {
     bool moveTo(uint32_t pos, bool allocate = false) {
       if (pos > _mSize) {
         if (allocate) {
-          resize(pos + 1);
+          resize(pos);
         } else {
           return false;
         }

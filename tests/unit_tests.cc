@@ -126,6 +126,29 @@ TEST_CASE("Bitstream read_only")
   CHECK(bs2.isReadOnly());
 }
 
+TEST_CASE("Bitstream moveTo with allocate")
+{
+  BitStream bs1;
+  uint32_t val = 42;
+  bs1 << val;
+
+  // moving past the end with allocate should grow the stream so that
+  // the new position is exactly at the end, with no trailing bytes.
+  CHECK(bs1.moveTo(16, true));
+  CHECK_EQ(bs1.pos(), 16);
+  CHECK_EQ(bs1.size(), 16);
+  CHECK(bs1.atEnd());
+
+  // moving to exactly the end should be a no-op size-wise
+  CHECK(bs1.moveTo(16, true));
+  CHECK_EQ(bs1.size(), 16);
+
+  // without allocate, moving past the end fails and nothing changes
+  CHECK_FALSE(bs1.moveTo(32));
+  CHECK_EQ(bs1.pos(), 16);
+  CHECK_EQ(bs1.size(), 16);
+}
+
 TEST_CASE("LLoc comparison works correctly") {
   TailslideLType smaller {0, 1, 2, 3};
   TailslideLType bigger {1, 1, 2, 3};
