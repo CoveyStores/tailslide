@@ -818,6 +818,13 @@ namespace Tailslide {
     char *parse_string(ScriptAllocator *allocator, char *input);
 }
 
+// Integer literals are read as if by a 32-bit strtoul(): past 0xFFFFFFFF they
+// saturate (-1 once signed) rather than wrapping like a 64-bit host's would.
+static S32 lsl_integer(const char *text, int base) {
+  const unsigned long long value = strtoull(text, NULL, base);
+  return (S32)(unsigned int)(value > 0xFFFFFFFFull ? 0xFFFFFFFFull : value);
+}
+
 #line 821 "libtailslide/lslmini.flex.cc"
 #line 47 "libtailslide/lslmini.l"
  /* exclusive state to eat comments of any length without overflowing any buffers */
@@ -1319,12 +1326,12 @@ YY_RULE_SETUP
 case 29:
 YY_RULE_SETUP
 #line 98 "libtailslide/lslmini.l"
-{ yylval->ival = strtoul(yytext, NULL, 16); return(INTEGER_CONSTANT); }
+{ yylval->ival = lsl_integer(yytext, 16); return(INTEGER_CONSTANT); }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
 #line 99 "libtailslide/lslmini.l"
-{ yylval->ival = strtoul(yytext, NULL, 10); return(INTEGER_CONSTANT); }
+{ yylval->ival = lsl_integer(yytext, 10); return(INTEGER_CONSTANT); }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
