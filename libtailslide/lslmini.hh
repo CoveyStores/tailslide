@@ -775,9 +775,11 @@ class LSLScript : public LSLASTNode {
 
 // Called once at startup, not thread-safe. Loads builtins from a file, or from
 // the copy of builtins.txt embedded in the library when `builtins_file` is null.
-void tailslide_init_builtins(const char *builtins_file);
+// Definitions that can't be read are skipped with a message on stderr, returns
+// false if that happened or the file couldn't be opened.
+bool tailslide_init_builtins(const char *builtins_file);
 // Same, but from a NUL-terminated buffer in builtins.txt format.
-void tailslide_init_builtins_from_data(const char *data);
+bool tailslide_init_builtins_from_data(const char *data);
 
 }
 

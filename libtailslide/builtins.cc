@@ -34,9 +34,9 @@ static LSLType* str_to_type(const std::string& str)
     auto type_iter = sTypeNameToType.find(str);
     if (type_iter != sTypeNameToType.end())
         return LSLType::get(type_iter->second);
+    // might be a type from a newer builtins file than we know about, skip the line.
     fprintf(stderr, "invalid type in builtins: %s\n", str.c_str());
-    exit(EXIT_FAILURE);
-    return LSLType::get(LST_ERROR);
+    return nullptr;
 }
 
 static void set_default_value(LSLType* type, LSLConstant* constant)
@@ -82,22 +82,26 @@ static LSLFunctionDec* parse_signature(std::string rest, std::string& name)
     std::string ptype, pname;
     while (args >> ptype >> pname)
     {
+        LSLType* param_type = str_to_type(ptype);
+        if (!param_type)
+            return nullptr;
         dec->pushChild(gStaticAllocator.newTracked<LSLIdentifier>(
-            str_to_type(ptype), gStaticAllocator.copyStr(pname.c_str())
+            param_type, gStaticAllocator.copyStr(pname.c_str())
         ));
     }
     return dec;
 }
 
-// `const type name = value`, with `iss` positioned just past the `const`
-static void parse_constant(std::istringstream& iss, const std::string& line, const char* source_name)
+// `const type name = value`, with `iss` positioned just past the `const`.
+// Returns false if the line couldn't be parsed and was skipped.
+static bool parse_constant(std::istringstream& iss, const std::string& line, const char* source_name)
 {
     std::string ret_type, name, eq, value;
     iss >> ret_type >> name >> eq;
     if (eq != "=")
     {
-        fprintf(stderr, "error parsing %s: %s\n", source_name, line.c_str());
-        exit(EXIT_FAILURE);
+        fprintf(stderr, "error parsing %s, skipping: %s\n", source_name, line.c_str());
+        return false;
     }
 
     // Value is everything after the current stream position
@@ -108,11 +112,13 @@ static void parse_constant(std::istringstream& iss, const std::string& line, con
 
     // key constants don't exist, and there are no key literals either.
     LSLType* const_type = str_to_type(ret_type == "key" ? "string" : ret_type);
+    if (!const_type)
+        return false;
     auto* sym = gStaticAllocator.newTracked<LSLSymbol>(
         gStaticAllocator.copyStr(name.c_str()), const_type, SYM_VARIABLE, SYM_BUILTIN
     );
 
-#define CONST_PARSE_FAIL() fprintf(stderr, "couldn't parse value for '%s'\n", name.c_str()); exit(EXIT_FAILURE)
+#define CONST_PARSE_FAIL() fprintf(stderr, "couldn't parse value for '%s', skipping it\n", name.c_str()); return false
 
 #define CONST_SSCANF(num, fmt, ...) \
 if (sscanf(value.c_str(), (fmt), __VA_ARGS__) != num) { \
@@ -170,7 +176,7 @@ CONST_PARSE_FAIL(); \
         break;
     }
     default:
-        return;
+        return true;
     }
 #undef CONST_PARSE_FAIL
 #undef CONST_SSCANF
@@ -178,13 +184,16 @@ CONST_PARSE_FAIL(); \
     const_built->markStatic();
     sym->setConstantValue(const_built);
     gBuiltinsSymbolTable.define(sym);
+    return true;
 }
 
-// Helper to parse builtins from any input stream
-static void parse_builtins(std::istream& stream, const char* source_name)
+// Helper to parse builtins from any input stream.
+// Returns false if any line had to be skipped or a required builtin was missing.
+static bool parse_builtins(std::istream& stream, const char* source_name)
 {
     init_default_values();
 
+    bool ok = true;
     // Events are numbered by their order in the file, that's the number the
     // handled-event bitfields use.
     int event_index = 0;
@@ -201,17 +210,20 @@ static void parse_builtins(std::istream& stream, const char* source_name)
 
         if (line_type == "const")
         {
-            parse_constant(iss, line, source_name);
+            if (!parse_constant(iss, line, source_name))
+                ok = false;
             continue;
         }
 
         // `event name( args )` or `rettype name( args )`
         std::string name;
         auto* dec = parse_signature(line.substr(iss.tellg()), name);
-        if (name.empty())
+        LSLType* ret_type = line_type == "event" ? TYPE(LST_NULL) : str_to_type(line_type);
+        if (name.empty() || !dec || !ret_type)
         {
-            fprintf(stderr, "error parsing %s: %s\n", source_name, line.c_str());
-            exit(EXIT_FAILURE);
+            fprintf(stderr, "error parsing %s, skipping: %s\n", source_name, line.c_str());
+            ok = false;
+            continue;
         }
 
         if (line_type == "event")
@@ -226,7 +238,7 @@ static void parse_builtins(std::istream& stream, const char* source_name)
         else
         {
             gBuiltinsSymbolTable.define(gStaticAllocator.newTracked<LSLSymbol>(
-                gStaticAllocator.copyStr(name.c_str()), str_to_type(line_type), SYM_FUNCTION, SYM_BUILTIN, dec
+                gStaticAllocator.copyStr(name.c_str()), ret_type, SYM_FUNCTION, SYM_BUILTIN, dec
             ));
         }
     }
@@ -237,39 +249,40 @@ static void parse_builtins(std::istream& stream, const char* source_name)
         if (!gBuiltinsSymbolTable.lookup(name, SYM_VARIABLE))
         {
             fprintf(stderr, "%s: no definition for %s\n", source_name, name);
-            exit(EXIT_FAILURE);
+            ok = false;
         }
     }
+    return ok;
 }
 
 // Called once at startup, not thread-safe.
 // Loads builtins from a NUL-terminated buffer in builtins.txt format.
-void tailslide_init_builtins_from_data(const char* data)
+// Returns false if any definitions couldn't be loaded.
+bool tailslide_init_builtins_from_data(const char* data)
 {
     std::istringstream stream(data);
-    parse_builtins(stream, "<data>");
+    return parse_builtins(stream, "<data>");
 }
 
 // Called once at startup, not thread-safe.
 // If builtins_file is nullptr, uses embedded builtins data.
-void tailslide_init_builtins(const char* builtins_file)
+// Returns false if the file couldn't be opened or any definitions couldn't be loaded.
+bool tailslide_init_builtins(const char* builtins_file)
 {
     if (builtins_file == nullptr)
     {
         // Use embedded builtins
-        tailslide_init_builtins_from_data(EMBEDDED_BUILTINS);
+        return tailslide_init_builtins_from_data(EMBEDDED_BUILTINS);
     }
-    else
+
+    // Load from file
+    std::ifstream file_stream(builtins_file);
+    if (!file_stream)
     {
-        // Load from file
-        std::ifstream file_stream(builtins_file);
-        if (!file_stream)
-        {
-            fprintf(stderr, "couldn't open %s\n", builtins_file);
-            exit(EXIT_FAILURE);
-        }
-        parse_builtins(file_stream, builtins_file);
+        fprintf(stderr, "couldn't open %s\n", builtins_file);
+        return false;
     }
+    return parse_builtins(file_stream, builtins_file);
 }
 
 }
