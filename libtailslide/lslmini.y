@@ -15,17 +15,11 @@
 
     int yyerror( YYLTYPE*, void *, const char * );
     #define MAKEID(type,id,pos) ALLOCATOR->newTracked<LSLIdentifier>(TYPE(type), (id), &(pos))
-    // Anything larger is liable to make MSVC explode with the default compile options
     #ifndef LSLINT_STACK_OVERFLOW_AT
-    #  ifdef _WIN32
-    #    define LSLINT_STACK_OVERFLOW_AT 1000
-    #  else
-    #    define LSLINT_STACK_OVERFLOW_AT 10000
-    #  endif
+    #  define LSLINT_STACK_OVERFLOW_AT 10000
     #endif
     // slightly higher so we can still have assert comments that check for stack depth
     #define YYMAXDEPTH LSLINT_STACK_OVERFLOW_AT + 20
-    #define YYINITDEPTH YYMAXDEPTH
     inline int _yylex( TAILSLIDE_STYPE * yylval, YYLTYPE *yylloc, void *yyscanner, int stack ) {
         if ( stack == LSLINT_STACK_OVERFLOW_AT ) {
             tailslide_get_extra(yyscanner)->logger->error( yylloc, E_PARSER_STACK_DEPTH );
