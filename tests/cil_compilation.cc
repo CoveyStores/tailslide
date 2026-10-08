@@ -11,6 +11,7 @@ TEST_SUITE_BEGIN("Mono conformance");
 SIMPLE_CIL_CONFORMANCE("event_handler_order.lsl")
 SIMPLE_CIL_CONFORMANCE("two_states.lsl")
 SIMPLE_CIL_CONFORMANCE("various_globals.lsl")
+SIMPLE_CIL_CONFORMANCE("global_negation.lsl")
 SIMPLE_CIL_CONFORMANCE("simple_function_defs.lsl")
 SIMPLE_CIL_CONFORMANCE("lso_jump_behavior.lsl")
 SIMPLE_CIL_CONFORMANCE("constant_expressions.lsl")

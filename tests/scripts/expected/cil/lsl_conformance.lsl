@@ -18,13 +18,13 @@
 {
 .maxstack 500
 ldarg.0
-ldc.i4.0
+ldc.i4 0
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gTestsPassed'
 ldarg.0
-ldc.i4.0
+ldc.i4 0
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gTestsFailed'
 ldarg.0
-ldc.i4.5
+ldc.i4 5
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
 ldarg.0
 ldc.r8 (00 00 00 00 00 00 f8 3f)
@@ -33,34 +33,34 @@ ldarg.0
 ldstr "foo"
 stfld string LSL_00000000_0000_0000_0000_000000000000::'gString'
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
 ldarg.0
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Append(class [mscorlib]System.Collections.ArrayList, object)
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Append(class [mscorlib]System.Collections.ArrayList, object)
-ldc.i4.3
+ldc.i4 3
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Append(class [mscorlib]System.Collections.ArrayList, object)
 stfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_000000000000::'gList'
@@ -111,8 +111,8 @@ call string class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Add'(strin
 call string class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Add'(string, string)
 call string class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Add'(string, string)
 call void class [LslLibrary]LindenLab.SecondLife.Library::Print(string)
-ldc.i4.0
-ldc.i4.0
+ldc.i4 0
+ldc.i4 0
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(int32, int32)
 call string class [mscorlib]System.Convert::ToString(int32)
 call void class [LslLibrary]LindenLab.SecondLife.Library::'llOwnerSay'(string)
@@ -127,7 +127,7 @@ ldarg.0
 ldarg.s 'description'
 ldarg.s 'actual'
 call string class [mscorlib]System.Convert::ToString(int32)
-ldc.i4.1
+ldc.i4 1
 call string class [mscorlib]System.Convert::ToString(int32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gtestPassed'(string, string, string)
 br LabelTempJump1
@@ -136,7 +136,7 @@ ldarg.0
 ldarg.s 'description'
 ldarg.s 'actual'
 call string class [mscorlib]System.Convert::ToString(int32)
-ldc.i4.1
+ldc.i4 1
 call string class [mscorlib]System.Convert::ToString(int32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gtestFailed'(string, string, string)
 LabelTempJump1:
@@ -151,7 +151,7 @@ ldarg.0
 ldarg.s 'description'
 ldarg.s 'actual'
 call string class [mscorlib]System.Convert::ToString(int32)
-ldc.i4.0
+ldc.i4 0
 call string class [mscorlib]System.Convert::ToString(int32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gtestFailed'(string, string, string)
 br LabelTempJump3
@@ -160,7 +160,7 @@ ldarg.0
 ldarg.s 'description'
 ldarg.s 'actual'
 call string class [mscorlib]System.Convert::ToString(int32)
-ldc.i4.0
+ldc.i4 0
 call string class [mscorlib]System.Convert::ToString(int32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gtestPassed'(string, string, string)
 LabelTempJump3:
@@ -212,10 +212,10 @@ call string class [LslLibrary]LindenLab.SecondLife.LslRunTime::'ToString'(float3
 ldstr "Float equality delta "
 call string class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Add'(string, string)
 call void class [LslLibrary]LindenLab.SecondLife.Library::Print(string)
-ldc.i4.0
+ldc.i4 0
 ret
 LabelTempJump6:
-ldc.i4.1
+ldc.i4 1
 ret
 }
 .method public hidebysig instance default void 'gensureFloatEqual'(string 'description', float32 'actual', float32 'expected') cil managed
@@ -443,13 +443,13 @@ stfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_0
 ldarg.0
 ldfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_000000000000::'gCallOrder'
 pop
-ldc.i4.1
+ldc.i4 1
 ret
 }
 .method public hidebysig instance default int32 'gtestReturn'() cil managed
 {
 .maxstack 500
-ldc.i4.1
+ldc.i4 1
 ret
 }
 .method public hidebysig instance default float32 'gtestReturnFloat'() cil managed
@@ -467,11 +467,11 @@ ret
 .method public hidebysig instance default class [mscorlib]System.Collections.ArrayList 'gtestReturnList'() cil managed
 {
 .maxstack 500
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
-ldc.i4.3
+ldc.i4 3
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -482,11 +482,11 @@ ret
 .method public hidebysig instance default class [ScriptTypes]LindenLab.SecondLife.Vector 'gtestReturnVector'() cil managed
 {
 .maxstack 500
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 ret
@@ -494,13 +494,13 @@ ret
 .method public hidebysig instance default class [ScriptTypes]LindenLab.SecondLife.Quaternion 'gtestReturnRotation'() cil managed
 {
 .maxstack 500
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 ret
@@ -515,15 +515,15 @@ ret
 .method public hidebysig instance default class [ScriptTypes]LindenLab.SecondLife.Vector 'gtestReturnVectorWithLibraryCall'() cil managed
 {
 .maxstack 500
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call float32 class [LslLibrary]LindenLab.SecondLife.Library::'llSin'(float32)
 pop
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 ret
@@ -531,17 +531,17 @@ ret
 .method public hidebysig instance default class [ScriptTypes]LindenLab.SecondLife.Quaternion 'gtestReturnRotationWithLibraryCall'() cil managed
 {
 .maxstack 500
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call float32 class [LslLibrary]LindenLab.SecondLife.Library::'llSin'(float32)
 pop
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 ret
@@ -549,7 +549,7 @@ ret
 .method public hidebysig instance default int32 'gtestParameters'(int32 'param') cil managed
 {
 .maxstack 500
-ldc.i4.1
+ldc.i4 1
 ldarg.s 'param'
 add
 dup
@@ -561,18 +561,18 @@ ret
 .method public hidebysig instance default int32 'gtestRecursion'(int32 'param') cil managed
 {
 .maxstack 500
-ldc.i4.0
+ldc.i4 0
 ldarg.s 'param'
 clt
 ldc.i4.0
 ceq
 brfalse LabelTempJump17
-ldc.i4.0
+ldc.i4 0
 ret
 br LabelTempJump18
 LabelTempJump17:
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 ldarg.s 'param'
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Subtract'(int32, int32)
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gtestRecursion'(int32)
@@ -594,13 +594,13 @@ ret
 .locals init (class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList, int32, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "TRUE"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "FALSE"
-ldc.i4.0
-ldc.i4.0
+ldc.i4 0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldc.r8 (00 00 00 00 00 00 00 00)
 ldc.r8 (00 00 00 00 00 00 00 00)
@@ -787,444 +787,444 @@ call instance void class LSL_00000000_0000_0000_0000_000000000000::'gtestPassed'
 LabelTempJump36:
 ldarg.0
 ldstr "(TRUE == TRUE)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE == FALSE)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE == TRUE)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE == FALSE)"
-ldc.i4.0
-ldc.i4.0
+ldc.i4 0
+ldc.i4 0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE != TRUE)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 ceq
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE != FALSE)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE != TRUE)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE != FALSE)"
-ldc.i4.0
-ldc.i4.0
+ldc.i4 0
+ldc.i4 0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE && TRUE)"
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE && FALSE)"
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE && TRUE)"
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE && FALSE)"
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 && 2)"
-ldc.i4.2
+ldc.i4 2
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 && 0)"
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 && 2)"
-ldc.i4.2
+ldc.i4 2
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 && 0)"
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE || TRUE)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(TRUE || FALSE)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE || TRUE)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(FALSE || FALSE)"
-ldc.i4.0
-ldc.i4.0
+ldc.i4 0
+ldc.i4 0
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 || 2)"
-ldc.i4.2
-ldc.i4.1
+ldc.i4 2
+ldc.i4 1
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 || 0)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 || 2)"
-ldc.i4.2
-ldc.i4.0
+ldc.i4 2
+ldc.i4 0
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 || 0)"
-ldc.i4.0
-ldc.i4.0
+ldc.i4 0
+ldc.i4 0
 or
 ldc.i4.0
 ceq
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(! TRUE)"
-ldc.i4.1
+ldc.i4 1
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(! FALSE)"
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(! 2)"
-ldc.i4.2
+ldc.i4 2
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(! 0)"
-ldc.i4.0
+ldc.i4 0
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 > 0)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 clt
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 > 1)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 clt
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 > 1)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 clt
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 < 1)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 cgt
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 < 0)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 cgt
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 < 1)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 cgt
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 >= 0)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 cgt
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 >= 1)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 cgt
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 >= 1)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 cgt
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(0 <= 1)"
-ldc.i4.1
-ldc.i4.0
+ldc.i4 1
+ldc.i4 0
 clt
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 <= 0)"
-ldc.i4.0
-ldc.i4.1
+ldc.i4 0
+ldc.i4 1
 clt
 ldc.i4.0
 ceq
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 <= 1)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 clt
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(10 & 25)"
-ldc.i4.s 25
-ldc.i4.s 10
+ldc.i4 25
+ldc.i4 10
 and
-ldc.i4.8
+ldc.i4 8
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(10 | 25)"
-ldc.i4.s 25
-ldc.i4.s 10
+ldc.i4 25
+ldc.i4 10
 or
-ldc.i4.s 27
+ldc.i4 27
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "~10"
-ldc.i4.s 10
+ldc.i4 10
 not
-ldc.i4.s 11
+ldc.i4 11
 neg
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(10 ^ 25)"
-ldc.i4.s 25
-ldc.i4.s 10
+ldc.i4 25
+ldc.i4 10
 xor
-ldc.i4.s 19
+ldc.i4 19
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(523 >> 2)"
-ldc.i4.2
+ldc.i4 2
 ldc.i4 523
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'ShiftRight'(int32, int32)
 ldc.i4 130
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(523 << 2)"
-ldc.i4.2
+ldc.i4 2
 ldc.i4 523
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'ShiftLeft'(int32, int32)
 ldc.i4 2092
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 + 1)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 add
-ldc.i4.2
+ldc.i4 2
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 + 1.1)"
 ldc.r8 (00 00 00 a0 99 99 f1 3f)
-ldc.i4.1
+ldc.i4 1
 conv.r8
 add
 ldc.r8 (00 00 00 c0 cc cc 00 40)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "(1.1 + 1)"
-ldc.i4.1
+ldc.i4 1
 conv.r8
 ldc.r8 (00 00 00 a0 99 99 f1 3f)
 add
@@ -1281,15 +1281,15 @@ call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]Lin
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
 ldstr "([1] + 2)"
-ldc.i4.2
-ldc.i4.1
+ldc.i4 2
+ldc.i4 1
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Append(int32, class [mscorlib]System.Collections.ArrayList)
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1320,20 +1320,20 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "([] + <1,2,3>)"
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Append(valuetype [ScriptTypes]LindenLab.SecondLife.Vector, class [mscorlib]System.Collections.ArrayList)
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Vector
@@ -1342,24 +1342,24 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "([] + <1,2,3,4>)"
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Append(valuetype [ScriptTypes]LindenLab.SecondLife.Quaternion, class [mscorlib]System.Collections.ArrayList)
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Quaternion
@@ -1368,16 +1368,16 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "(1 + [2])"
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(class [mscorlib]System.Collections.ArrayList, object)
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1385,7 +1385,7 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "(1.0 + [2])"
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1394,7 +1394,7 @@ box [mscorlib]System.Single
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(class [mscorlib]System.Collections.ArrayList, object)
 ldc.r8 (00 00 00 00 00 00 f0 3f)
 box [mscorlib]System.Single
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1402,14 +1402,14 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "(1 + [2])"
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
 ldstr "one"
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(class [mscorlib]System.Collections.ArrayList, object)
 ldstr "one"
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1417,7 +1417,7 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "(<1.0,1.0,1.0,1.0> + [2])"
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1434,7 +1434,7 @@ ldc.r8 (00 00 00 00 00 00 f0 3f)
 ldc.r8 (00 00 00 00 00 00 f0 3f)
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Quaternion
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1442,7 +1442,7 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "(<1.0,1.0,1.0> + [2])"
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1457,7 +1457,7 @@ ldc.r8 (00 00 00 00 00 00 f0 3f)
 ldc.r8 (00 00 00 00 00 00 f0 3f)
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Vector
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -1528,22 +1528,22 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
 ldstr "(1 - 1)"
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Subtract'(int32, int32)
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(1 - 0.5)"
 ldc.r8 (00 00 00 00 00 00 e0 3f)
-ldc.i4.1
+ldc.i4 1
 conv.r8
 call float64 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Subtract'(float64, float64)
 ldc.r8 (00 00 00 00 00 00 e0 3f)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "(1.5 - 1)"
-ldc.i4.1
+ldc.i4 1
 conv.r8
 ldc.r8 (00 00 00 00 00 00 f8 3f)
 call float64 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Subtract'(float64, float64)
@@ -1600,22 +1600,22 @@ call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]Lin
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
 ldstr "(2 * 3)"
-ldc.i4.3
-ldc.i4.2
+ldc.i4 3
+ldc.i4 2
 mul
-ldc.i4.6
+ldc.i4 6
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(2 * 3.5)"
 ldc.r8 (00 00 00 00 00 00 0c 40)
-ldc.i4.2
+ldc.i4 2
 conv.r8
 mul
 ldc.r8 (00 00 00 00 00 00 1c 40)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "(2.5 * 3)"
-ldc.i4.3
+ldc.i4 3
 conv.r8
 ldc.r8 (00 00 00 00 00 00 04 40)
 mul
@@ -1630,7 +1630,7 @@ ldc.r8 (00 00 00 00 00 80 21 40)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "(<1.1, 2.2, 3.3> * 2)"
-ldc.i4.2
+ldc.i4 2
 conv.r8
 ldc.r8 (00 00 00 a0 99 99 f1 3f)
 ldc.r8 (00 00 00 a0 99 99 01 40)
@@ -1644,7 +1644,7 @@ call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenL
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
 ldarg.0
 ldstr "(2 * <1.1, 2.2, 3.3>)"
-ldc.i4.2
+ldc.i4 2
 conv.r8
 ldc.r8 (00 00 00 a0 99 99 f1 3f)
 ldc.r8 (00 00 00 a0 99 99 01 40)
@@ -1655,7 +1655,7 @@ ldc.r8 (00 00 00 a0 99 99 f1 3f)
 ldc.r8 (00 00 00 a0 99 99 01 40)
 ldc.r8 (00 00 00 60 66 66 0a 40)
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
-ldc.i4.2
+ldc.i4 2
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Multiply'(class [ScriptTypes]LindenLab.SecondLife.Vector, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -1689,20 +1689,20 @@ call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenL
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
 ldarg.0
 ldstr "<1,3,-5> * <4,-2,-1>"
-ldc.i4.4
+ldc.i4 4
 conv.r8
-ldc.i4.2
+ldc.i4 2
 neg
 conv.r8
-ldc.i4.1
+ldc.i4 1
 neg
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.5
+ldc.i4 5
 neg
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
@@ -1711,28 +1711,28 @@ ldc.r8 (00 00 00 00 00 00 08 40)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "<-1,0,0> * <0, 0, 0.707, 0.707>"
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 ldc.r8 (00 00 00 80 be 9f e6 3f)
 ldc.r8 (00 00 00 80 be 9f e6 3f)
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
-ldc.i4.1
+ldc.i4 1
 neg
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Multiply'(class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Vector)
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.1
+ldc.i4 1
 neg
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -1758,14 +1758,14 @@ call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]Lin
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
 ldstr "(2 / 2)"
-ldc.i4.2
-ldc.i4.2
+ldc.i4 2
+ldc.i4 2
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(int32, int32)
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(2.2 / 2)"
-ldc.i4.2
+ldc.i4 2
 conv.r8
 ldc.r8 (00 00 00 a0 99 99 01 40)
 call float64 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(float64, float64)
@@ -1774,7 +1774,7 @@ call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloat
 ldarg.0
 ldstr "(3 / 1.5)"
 ldc.r8 (00 00 00 00 00 00 f8 3f)
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call float64 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(float64, float64)
 ldc.r8 (00 00 00 00 00 00 00 40)
@@ -1788,7 +1788,7 @@ ldc.r8 (00 00 00 a0 99 99 f1 3f)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "(<1.0, 2.0, 3.0> / 2)"
-ldc.i4.2
+ldc.i4 2
 conv.r8
 ldc.r8 (00 00 00 00 00 00 f0 3f)
 ldc.r8 (00 00 00 00 00 00 00 40)
@@ -1815,27 +1815,27 @@ call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenL
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
 ldarg.0
 ldstr "<-1,0,0> / <0, 0, 0.707, 0.707>"
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 ldc.r8 (00 00 00 80 be 9f e6 3f)
 ldc.r8 (00 00 00 80 be 9f e6 3f)
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
-ldc.i4.1
+ldc.i4 1
 neg
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Vector)
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -1862,10 +1862,10 @@ call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]Lin
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
 ldstr "(3 % 1)"
-ldc.i4.1
-ldc.i4.3
+ldc.i4 1
+ldc.i4 3
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Modulo'(int32, int32)
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "(<1.0, 2.0, 3.0> % <4.0, 5.0, 6.0>)"
@@ -1885,18 +1885,18 @@ ldc.r8 (00 00 00 00 00 00 08 40)
 neg
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
-ldc.i4.1
+ldc.i4 1
 stloc.s 3
 ldarg.0
 ldstr "i = 1;"
 ldloc.s 3
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 add
 dup
@@ -1905,13 +1905,13 @@ pop
 ldarg.0
 ldstr "i = 1; i += 1;"
 ldloc.s 3
-ldc.i4.2
+ldc.i4 2
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Subtract'(int32, int32)
 dup
@@ -1920,13 +1920,13 @@ pop
 ldarg.0
 ldstr "i = 1; i -= 1;"
 ldloc.s 3
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.2
+ldc.i4 2
 dup
 stloc.s 3
 pop
-ldc.i4.2
+ldc.i4 2
 ldloc.s 3
 mul
 dup
@@ -1935,9 +1935,9 @@ pop
 ldarg.0
 ldstr "i = 2; i *= 2;"
 ldloc.s 3
-ldc.i4.4
+ldc.i4 4
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
@@ -1952,13 +1952,13 @@ pop
 ldarg.0
 ldstr "i = 1; i *= 0.5;"
 ldloc.s 3
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.2
+ldc.i4 2
 dup
 stloc.s 3
 pop
-ldc.i4.2
+ldc.i4 2
 ldloc.s 3
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(int32, int32)
 dup
@@ -1967,9 +1967,9 @@ pop
 ldarg.0
 ldstr "i = 2; i /= 2;"
 ldloc.s 3
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 neg
 ldc.i4 -2147483648
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(int32, int32)
@@ -1982,11 +1982,11 @@ ldloc.s 3
 ldc.i4 -2147483648
 neg
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.3
+ldc.i4 3
 dup
 stloc.s 3
 pop
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Modulo'(int32, int32)
 dup
@@ -1995,9 +1995,9 @@ pop
 ldarg.0
 ldstr "i = 3; i %= 1;"
 ldloc.s 3
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 neg
 ldc.i4 -2147483648
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Modulo'(int32, int32)
@@ -2007,15 +2007,15 @@ pop
 ldarg.0
 ldstr "i = 0x80000000 & -1;"
 ldloc.s 3
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
 ldarg.0
 ldstr "postinc"
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 ldloc.s 3
 ldc.i4.1
@@ -2026,7 +2026,7 @@ pop
 ceq
 ldc.i4.0
 ceq
-ldc.i4.2
+ldc.i4 2
 ldloc.s 3
 ceq
 ldc.i4.0
@@ -2034,15 +2034,15 @@ ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
 ldarg.0
 ldstr "preinc"
-ldc.i4.2
+ldc.i4 2
 ldloc.s 3
 ldc.i4.1
 add
@@ -2051,7 +2051,7 @@ stloc.s 3
 ceq
 ldc.i4.0
 ceq
-ldc.i4.2
+ldc.i4 2
 ldloc.s 3
 ceq
 ldc.i4.0
@@ -2059,15 +2059,15 @@ ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.2
+ldc.i4 2
 dup
 stloc.s 3
 pop
 ldarg.0
 ldstr "postdec"
-ldc.i4.2
+ldc.i4 2
 ldloc.s 3
 ldloc.s 3
 ldc.i4.1
@@ -2078,7 +2078,7 @@ pop
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 ceq
 ldc.i4.0
@@ -2086,15 +2086,15 @@ ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.2
+ldc.i4 2
 dup
 stloc.s 3
 pop
 ldarg.0
 ldstr "predec1"
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 ldc.i4.1
 sub
@@ -2103,7 +2103,7 @@ stloc.s 3
 ceq
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 ldloc.s 3
 ceq
 ldc.i4.0
@@ -2111,9 +2111,9 @@ ceq
 or
 ldc.i4.0
 ceq
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.2
+ldc.i4 2
 dup
 stloc.s 3
 pop
@@ -2126,17 +2126,17 @@ pop
 ldarg.0
 ldstr "predec2"
 ldloc.s 3
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "((float)2)"
-ldc.i4.2
+ldc.i4 2
 conv.r8
 ldc.r8 (00 00 00 00 00 00 00 40)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
 ldstr "((string)2)"
-ldc.i4.2
+ldc.i4 2
 call string class [mscorlib]System.Convert::ToString(int32)
 ldstr "2"
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureStringEqual'(string, string, string)
@@ -2144,7 +2144,7 @@ ldarg.0
 ldstr "((integer) 1.5)"
 ldc.r8 (00 00 00 00 00 00 f8 3f)
 call int32 class [LslLibrary]LindenLab.SecondLife.LslRunTime::ToInteger(float32)
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "((string) 1.5)"
@@ -2156,13 +2156,13 @@ ldarg.0
 ldstr "((integer) \"0xF\")"
 ldstr "0xF"
 call int32 class [LslLibrary]LindenLab.SecondLife.LslRunTime::StringToInt(string)
-ldc.i4.s 15
+ldc.i4 15
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "((integer) \"2\")"
 ldstr "2"
 call int32 class [LslLibrary]LindenLab.SecondLife.LslRunTime::StringToInt(string)
-ldc.i4.2
+ldc.i4 2
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "((float) \"1.5\")"
@@ -2174,11 +2174,11 @@ ldarg.0
 ldstr "((vector) \"<1,2,3>\")"
 ldstr "<1,2,3>"
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'ParseVector'(string)
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -2186,23 +2186,23 @@ ldarg.0
 ldstr "((quaternion) \"<1,2,3,4>\")"
 ldstr "<1,2,3,4>"
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'ParseQuaternion'(string)
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
 ldstr "((string) <1,2,3>)"
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call string class [LslUserScript]LindenLab.SecondLife.LslUserScript::'ToString'(valuetype [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -2210,13 +2210,13 @@ ldstr "<1.00000, 2.00000, 3.00000>"
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureStringEqual'(string, string, string)
 ldarg.0
 ldstr "((string) <1,2,3,4>)"
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call string class [LslUserScript]LindenLab.SecondLife.LslUserScript::'ToString'(valuetype [ScriptTypes]LindenLab.SecondLife.Quaternion)
@@ -2224,15 +2224,15 @@ ldstr "<1.00000, 2.00000, 3.00000, 4.00000>"
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureStringEqual'(string, string, string)
 ldarg.0
 ldstr "((string) [1,2.5,<1,2,3>])"
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
 ldc.r8 (00 00 00 00 00 00 04 40)
 box [mscorlib]System.Single
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Vector
@@ -2243,12 +2243,12 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call string class [LslLibrary]LindenLab.SecondLife.LslRunTime::ListToString(class [mscorlib]System.Collections.ArrayList)
 ldstr "12.500000<1.000000, 2.000000, 3.000000>"
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureStringEqual'(string, string, string)
-ldc.i4.0
+ldc.i4 0
 dup
 stloc.s 3
 pop
 LabelTempJump37:
-ldc.i4.s 10
+ldc.i4 10
 ldloc.s 3
 cgt
 brfalse LabelTempJump38
@@ -2263,9 +2263,9 @@ LabelTempJump38:
 ldarg.0
 ldstr "i = 0; while(i < 10) ++i"
 ldloc.s 3
-ldc.i4.s 10
+ldc.i4 10
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.0
+ldc.i4 0
 dup
 stloc.s 3
 pop
@@ -2276,21 +2276,21 @@ add
 dup
 stloc.s 3
 pop
-ldc.i4.s 10
+ldc.i4 10
 ldloc.s 3
 cgt
 brtrue LabelTempJump39
 ldarg.0
 ldstr "i = 0; do {++i;} while(i < 10);"
 ldloc.s 3
-ldc.i4.s 10
+ldc.i4 10
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.0
+ldc.i4 0
 dup
 stloc.s 3
 pop
 LabelTempJump40:
-ldc.i4.s 10
+ldc.i4 10
 ldloc.s 3
 cgt
 brfalse LabelTempJump41
@@ -2305,25 +2305,25 @@ LabelTempJump41:
 ldarg.0
 ldstr "for(i = 0; i < 10; ++i);"
 ldloc.s 3
-ldc.i4.s 10
+ldc.i4 10
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
 br 'ulSkipAssign'
 ldstr "Error"
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
-ldc.i4.0
+ldc.i4 0
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
-ldc.i4.1
+ldc.i4 1
 conv.r8
 call void class [LslLibrary]LindenLab.SecondLife.Library::'llSetText'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, float32)
-ldc.i4.2
+ldc.i4 2
 dup
 stloc.s 3
 pop
@@ -2331,13 +2331,13 @@ pop
 ldarg.0
 ldstr "assignjump"
 ldloc.s 3
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "testReturn()"
 ldarg.0
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gtestReturn'()
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "testReturnFloat()"
@@ -2355,11 +2355,11 @@ ldarg.0
 ldstr "testReturnVector()"
 ldarg.0
 call instance class [ScriptTypes]LindenLab.SecondLife.Vector class LSL_00000000_0000_0000_0000_000000000000::'gtestReturnVector'()
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -2367,13 +2367,13 @@ ldarg.0
 ldstr "testReturnRotation()"
 ldarg.0
 call instance class [ScriptTypes]LindenLab.SecondLife.Quaternion class LSL_00000000_0000_0000_0000_000000000000::'gtestReturnRotation'()
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
@@ -2381,11 +2381,11 @@ ldarg.0
 ldstr "testReturnList()"
 ldarg.0
 call instance class [mscorlib]System.Collections.ArrayList class LSL_00000000_0000_0000_0000_000000000000::'gtestReturnList'()
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
-ldc.i4.3
+ldc.i4 3
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -2396,11 +2396,11 @@ ldarg.0
 ldstr "testReturnVectorNested()"
 ldarg.0
 call instance class [ScriptTypes]LindenLab.SecondLife.Vector class LSL_00000000_0000_0000_0000_000000000000::'gtestReturnVectorNested'()
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -2408,11 +2408,11 @@ ldarg.0
 ldstr "libveccall"
 ldarg.0
 call instance class [ScriptTypes]LindenLab.SecondLife.Vector class LSL_00000000_0000_0000_0000_000000000000::'gtestReturnVectorWithLibraryCall'()
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -2420,24 +2420,24 @@ ldarg.0
 ldstr "librotcall"
 ldarg.0
 call instance class [ScriptTypes]LindenLab.SecondLife.Quaternion class LSL_00000000_0000_0000_0000_000000000000::'gtestReturnRotationWithLibraryCall'()
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
 ldstr "testParameters(1)"
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gtestParameters'(int32)
-ldc.i4.2
+ldc.i4 2
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
-ldc.i4.1
+ldc.i4 1
 dup
 stloc.s 3
 pop
@@ -2446,20 +2446,20 @@ ldstr "i = 1; testParameters(i)"
 ldarg.0
 ldloc.s 3
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gtestParameters'(int32)
-ldc.i4.2
+ldc.i4 2
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "testRecursion(10)"
 ldarg.0
-ldc.i4.s 10
+ldc.i4 10
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gtestRecursion'(int32)
-ldc.i4.0
+ldc.i4 0
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "gInteger"
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
-ldc.i4.5
+ldc.i4 5
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "gFloat"
@@ -2477,11 +2477,11 @@ ldarg.0
 ldstr "gVector"
 ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
@@ -2489,13 +2489,13 @@ ldarg.0
 ldstr "gRot"
 ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
@@ -2503,11 +2503,11 @@ ldarg.0
 ldstr "gList"
 ldarg.0
 ldfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_000000000000::'gList'
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
-ldc.i4.3
+ldc.i4 3
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -2515,7 +2515,7 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
@@ -2524,7 +2524,7 @@ ldarg.0
 ldstr "gInteger = 1"
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldc.r8 (00 00 00 00 00 00 e0 3f)
@@ -2551,11 +2551,11 @@ ldfld string LSL_00000000_0000_0000_0000_000000000000::'gString'
 ldstr "bar"
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureStringEqual'(string, string, string)
 ldarg.0
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
@@ -2566,22 +2566,22 @@ ldarg.0
 ldstr "gVector = <3,3,3>"
 ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
 ldarg.0
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
@@ -2592,22 +2592,22 @@ ldarg.0
 ldstr "gRot = <3,3,3,3>"
 ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureRotationEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 ldarg.0
-ldc.i4.4
+ldc.i4 4
 box [mscorlib]System.Int32
-ldc.i4.5
+ldc.i4 5
 box [mscorlib]System.Int32
-ldc.i4.6
+ldc.i4 6
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -2621,11 +2621,11 @@ ldarg.0
 ldstr "gList = [4,5,6]"
 ldarg.0
 ldfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_000000000000::'gList'
-ldc.i4.4
+ldc.i4 4
 box [mscorlib]System.Int32
-ldc.i4.5
+ldc.i4 5
 box [mscorlib]System.Int32
-ldc.i4.6
+ldc.i4 6
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -2633,11 +2633,11 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListEqual'(string, class [mscorlib]System.Collections.ArrayList, class [mscorlib]System.Collections.ArrayList)
 ldarg.0
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
@@ -2649,25 +2649,25 @@ ldstr "-gVector = <-3,-3,-3>"
 ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Negate'(class [ScriptTypes]LindenLab.SecondLife.Vector)
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureVectorEqual'(string, class [ScriptTypes]LindenLab.SecondLife.Vector, class [ScriptTypes]LindenLab.SecondLife.Vector)
 ldarg.0
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
@@ -2679,16 +2679,16 @@ ldstr "-gRot = <-3,-3,-3,-3>"
 ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Negate'(class [ScriptTypes]LindenLab.SecondLife.Quaternion)
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
-ldc.i4.3
+ldc.i4 3
 neg
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
@@ -2699,7 +2699,7 @@ ldc.r8 (00 00 00 00 00 00 00 00)
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 stloc.s 4
 ldloca.s 4
-ldc.i4.3
+ldc.i4 3
 conv.r8
 stfld float32 class [ScriptTypes]LindenLab.SecondLife.Vector::x
 ldloca.s 4
@@ -2709,7 +2709,7 @@ ldarg.0
 ldstr "v.x"
 ldloca.s 4
 ldfld float32 class [ScriptTypes]LindenLab.SecondLife.Vector::x
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldc.r8 (00 00 00 00 00 00 00 00)
@@ -2719,7 +2719,7 @@ ldc.r8 (00 00 00 00 00 00 f0 3f)
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 stloc.s 5
 ldloca.s 5
-ldc.i4.5
+ldc.i4 5
 conv.r8
 stfld float32 class [ScriptTypes]LindenLab.SecondLife.Quaternion::s
 ldloca.s 5
@@ -2729,7 +2729,7 @@ ldarg.0
 ldstr "q.s"
 ldloca.s 5
 ldfld float32 class [ScriptTypes]LindenLab.SecondLife.Quaternion::s
-ldc.i4.5
+ldc.i4 5
 conv.r8
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
 ldarg.0
@@ -2762,11 +2762,11 @@ ldflda class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000
 ldfld float32 class [ScriptTypes]LindenLab.SecondLife.Quaternion::z
 ldc.r8 (00 00 00 00 00 80 33 40)
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureFloatEqual'(string, float32, float32)
-ldc.i4.5
+ldc.i4 5
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList(object)
 stloc.s 6
-ldc.i4.5
+ldc.i4 5
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList(object)
 stloc.s 7
@@ -2778,7 +2778,7 @@ call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureListE
 ldarg.0
 ldstr "leq2"
 ldloc.s 6
-ldc.i4.5
+ldc.i4 5
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -2787,23 +2787,23 @@ ldarg.0
 ldstr "leq3"
 ldc.r8 (00 00 00 00 00 00 f8 3f)
 box [mscorlib]System.Single
-ldc.i4.6
+ldc.i4 6
 box [mscorlib]System.Int32
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Vector
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Quaternion
@@ -2814,23 +2814,23 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
 ldc.r8 (00 00 00 00 00 00 f8 3f)
 box [mscorlib]System.Single
-ldc.i4.6
+ldc.i4 6
 box [mscorlib]System.Int32
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Vector
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 box [ScriptTypes]LindenLab.SecondLife.Quaternion
@@ -2844,25 +2844,25 @@ ldarg.0
 ldstr "sesc1"
 ldstr "\\"
 call int32 class [LslLibrary]LindenLab.SecondLife.Library::'llStringLength'(string)
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "sesc2"
 ldstr "    "
 call int32 class [LslLibrary]LindenLab.SecondLife.Library::'llStringLength'(string)
-ldc.i4.4
+ldc.i4 4
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "sesc3"
 ldstr "\n"
 call int32 class [LslLibrary]LindenLab.SecondLife.Library::'llStringLength'(string)
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "sesc4"
 ldstr "\""
 call int32 class [LslLibrary]LindenLab.SecondLife.Library::'llStringLength'(string)
-ldc.i4.1
+ldc.i4 1
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureIntegerEqual'(string, int32, int32)
 ldarg.0
 ldstr "testExpressionLists([testExpressionLists([]), \"bar\"]) == \"foofoobar\""
@@ -2877,32 +2877,32 @@ call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab
 call instance string class LSL_00000000_0000_0000_0000_000000000000::'gtestExpressionLists'(class [mscorlib]System.Collections.ArrayList)
 ldstr "foofoobar"
 call instance void class LSL_00000000_0000_0000_0000_000000000000::'gensureStringEqual'(string, string, string)
-ldc.i4.1
+ldc.i4 1
 ldarg.0
-ldc.i4.5
+ldc.i4 5
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gcallOrderFunc'(int32)
 ldarg.0
-ldc.i4.4
+ldc.i4 4
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gcallOrderFunc'(int32)
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(int32, int32)
 ldarg.0
-ldc.i4.3
+ldc.i4 3
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gcallOrderFunc'(int32)
 xor
 ldarg.0
-ldc.i4.2
+ldc.i4 2
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gcallOrderFunc'(int32)
 or
 ldc.i4.0
 ceq
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gcallOrderFunc'(int32)
 ldarg.0
-ldc.i4.0
+ldc.i4 0
 call instance int32 class LSL_00000000_0000_0000_0000_000000000000::'gcallOrderFunc'(int32)
 mul
-ldc.i4.1
+ldc.i4 1
 or
 ldc.i4.0
 ceq
@@ -2924,17 +2924,17 @@ ldarg.0
 ldstr "gCallOrder expected order"
 ldarg.0
 ldfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_000000000000::'gCallOrder'
-ldc.i4.5
+ldc.i4 5
 box [mscorlib]System.Int32
-ldc.i4.4
+ldc.i4 4
 box [mscorlib]System.Int32
-ldc.i4.3
+ldc.i4 3
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.0
+ldc.i4 0
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -2954,7 +2954,7 @@ call instance void class LSL_00000000_0000_0000_0000_000000000000::'gtests'()
 ldstr "All tests passed"
 call void class [LslLibrary]LindenLab.SecondLife.Library::Print(string)
 ldarg.0
-ldc.i4.5
+ldc.i4 5
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gInteger'
@@ -2972,11 +2972,11 @@ ldarg.0
 ldfld string LSL_00000000_0000_0000_0000_000000000000::'gString'
 pop
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Vector class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateVector'(float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
@@ -2984,13 +2984,13 @@ ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Vector LSL_00000000_0000_0000_0000_000000000000::'gVector'
 pop
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 conv.r8
-ldc.i4.2
+ldc.i4 2
 conv.r8
-ldc.i4.3
+ldc.i4 3
 conv.r8
-ldc.i4.4
+ldc.i4 4
 conv.r8
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateQuaternion'(float32, float32, float32, float32)
 stfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
@@ -2998,11 +2998,11 @@ ldarg.0
 ldfld class [ScriptTypes]LindenLab.SecondLife.Quaternion LSL_00000000_0000_0000_0000_000000000000::'gRot'
 pop
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
-ldc.i4.2
+ldc.i4 2
 box [mscorlib]System.Int32
-ldc.i4.3
+ldc.i4 3
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -3013,13 +3013,13 @@ ldarg.0
 ldfld class [mscorlib]System.Collections.ArrayList LSL_00000000_0000_0000_0000_000000000000::'gList'
 pop
 ldarg.0
-ldc.i4.0
+ldc.i4 0
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gTestsPassed'
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gTestsPassed'
 pop
 ldarg.0
-ldc.i4.0
+ldc.i4 0
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gTestsFailed'
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gTestsFailed'

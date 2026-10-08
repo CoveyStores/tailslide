@@ -75,7 +75,7 @@ stloc.s 5
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 stloc.s 6
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 stfld int32 LSL_00000000_0000_0000_0000_000000000000::'gi'
 ldarg.0
 ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gi'
@@ -130,7 +130,7 @@ dup
 stloc.s 5
 pop
 ldarg.0
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::Prepend(object, class [mscorlib]System.Collections.ArrayList)
@@ -160,7 +160,7 @@ ldfld int32 LSL_00000000_0000_0000_0000_000000000000::'gi'
 dup
 stloc.s 0
 pop
-ldc.i4.1
+ldc.i4 1
 dup
 starg.s 'num_detected'
 pop

@@ -16,7 +16,7 @@ ret
 {
 .maxstack 500
 .locals init (int32, float32, string, int32, float32, string, valuetype [ScriptTypes]LindenLab.SecondLife.Key, class [mscorlib]System.Collections.ArrayList)
-ldc.i4.1
+ldc.i4 1
 stloc.s 0
 ldc.r8 (00 00 00 00 00 00 f0 3f)
 stloc.s 1

@@ -20,7 +20,7 @@ call void class [LslLibrary]LindenLab.SecondLife.Library::Print(string)
 ldstr "foo"
 call void class [LslLibrary]LindenLab.SecondLife.Library::Print(string)
 LabelTempJump0:
-ldc.i4.0
+ldc.i4 0
 brfalse LabelTempJump1
 br LabelTempJump0
 LabelTempJump1:

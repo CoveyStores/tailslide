@@ -16,28 +16,28 @@ ret
 {
 .maxstack 500
 .locals init (int32, int32)
-ldc.i4.1
+ldc.i4 1
 stloc.s 0
-ldc.i4.2
+ldc.i4 2
 stloc.s 1
-ldc.i4.3
+ldc.i4 3
 stloc.s 0
-ldc.i4.4
+ldc.i4 4
 dup
 stloc.s 0
 stloc.s 1
-ldc.i4.5
+ldc.i4 5
 stloc.s 0
-ldc.i4.6
+ldc.i4 6
 stloc.s 0
-ldc.i4.0
+ldc.i4 0
 stloc.s 0
 LabelTempJump0:
-ldc.i4.3
+ldc.i4 3
 ldloc.s 0
 cgt
 brfalse LabelTempJump1
-ldc.i4.1
+ldc.i4 1
 ldloc.s 0
 add
 stloc.s 0

@@ -229,6 +229,14 @@ void MonoScriptCompiler::pushConstant(LSLConstant *cv) {
   }
 }
 
+void MonoScriptCompiler::pushLiteral(LSLConstant *cv) {
+  if (cv && cv->getIType() == LST_INTEGER) {
+    mCIL << "ldc.i4 " << ((LSLIntegerConstant *) cv)->getValue() << "\n";
+    return;
+  }
+  pushConstant(cv);
+}
+
 /// used for a number of cases, including pushing float constants and vec/quat components
 void MonoScriptCompiler::pushFloatLiteral(double value) {
   // pushed as a double for some reason
@@ -539,7 +547,7 @@ bool MonoScriptCompiler::visit(LSLStateStatement *state_stmt) {
 
 
 bool MonoScriptCompiler::visit(LSLConstantExpression *constant_expr) {
-  pushConstant(constant_expr->getConstantValue());
+  pushLiteral(constant_expr->getConstantValue());
   return false;
 }
 
@@ -1037,6 +1045,22 @@ bool MonoScriptCompiler::visit(LSLUnaryExpression *unary_expr) {
 
     storeToLValue(lvalue, maybeOmitPush(unary_expr));
     return false;
+  }
+
+  // LL's grammar reads a minus before a number in a global's initializer as a single
+  // negative constant rather than a negation, so `integer x = -1;` loads -1 directly.
+  if (op == '-' && _mInGlobalExpr && child_expr->getNodeSubType() == NODE_CONSTANT_EXPRESSION) {
+    auto *cv = child_expr->getConstantValue();
+    if (cv && cv->getIType() == LST_INTEGER) {
+      // negate in unsigned space so -INT_MIN wraps back to INT_MIN like LL's compiler
+      const auto value = (uint32_t)((LSLIntegerConstant *) cv)->getValue();
+      pushLiteral(_mAllocator->newTracked<LSLIntegerConstant>((S32)(0u - value)));
+      return false;
+    }
+    if (cv && cv->getIType() == LST_FLOATINGPOINT) {
+      pushFloatLiteral(-((LSLFloatConstant *) cv)->getValue());
+      return false;
+    }
   }
 
   auto child_type = child_expr->getIType();

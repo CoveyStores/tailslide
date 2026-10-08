@@ -19,13 +19,13 @@ ret
 ldstr ""
 call valuetype [ScriptTypes]LindenLab.SecondLife.Key class [LslUserScript]LindenLab.SecondLife.LslUserScript::'CreateKey'(string)
 stloc.s 0
-ldc.i4.1
+ldc.i4 1
 conv.r8
 pop
-ldc.i4.1
+ldc.i4 1
 call string class [mscorlib]System.Convert::ToString(int32)
 pop
-ldc.i4.1
+ldc.i4 1
 box [mscorlib]System.Int32
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList(object)
 pop
@@ -95,7 +95,7 @@ pop
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 call string class [LslLibrary]LindenLab.SecondLife.LslRunTime::ListToString(class [mscorlib]System.Collections.ArrayList)
 pop
-ldc.i4.1
+ldc.i4 1
 pop
 ldc.r8 (00 00 00 00 00 00 f0 3f)
 pop
@@ -116,7 +116,7 @@ call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]Lin
 pop
 call class [mscorlib]System.Collections.ArrayList class [LslUserScript]LindenLab.SecondLife.LslUserScript::CreateList()
 pop
-ldc.i4.m1
+ldc.i4 -1
 pop
 ret
 }

@@ -42,8 +42,8 @@ ldloc.s 2
 ldloc.s 2
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Add'(class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 pop
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Subtract'(int32, int32)
 pop
 ldloc.s 1
@@ -74,8 +74,8 @@ ldloc.s 2
 ldloc.s 2
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Multiply'(class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 pop
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(int32, int32)
 pop
 ldc.r8 (00 00 00 00 00 00 f0 3f)
@@ -90,8 +90,8 @@ ldloc.s 2
 ldloc.s 2
 call class [ScriptTypes]LindenLab.SecondLife.Quaternion class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Divide'(class [ScriptTypes]LindenLab.SecondLife.Quaternion, class [ScriptTypes]LindenLab.SecondLife.Quaternion)
 pop
-ldc.i4.1
-ldc.i4.1
+ldc.i4 1
+ldc.i4 1
 call int32 class [LslUserScript]LindenLab.SecondLife.LslUserScript::'Modulo'(int32, int32)
 pop
 ldloc.s 1

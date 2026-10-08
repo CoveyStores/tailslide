@@ -15,9 +15,9 @@ ret
 .method public hidebysig instance default void edefaultstate_entry() cil managed
 {
 .maxstack 500
-ldc.i4.1
+ldc.i4 1
 neg
-ldc.i4.2
+ldc.i4 2
 add
 pop
 ret
