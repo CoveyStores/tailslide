@@ -217,6 +217,13 @@ if (NOT MSVC)
     PROPERTIES
     COMPILE_FLAGS "-Wno-unused-but-set-variable"
   )
+  # GCC doesn't support the FP_CONTRACT pragma, so we have to use this to tell it it not to
+  # fuse multiply and add for these files.
+  set_source_files_properties(
+    libtailslide/operations.cc
+    PROPERTIES
+    COMPILE_FLAGS "-ffp-contract=off"
+  )
 endif()
 
 set_target_properties(libtailslide PROPERTIES OUTPUT_NAME tailslide)

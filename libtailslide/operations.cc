@@ -6,6 +6,13 @@
 #include "allocator.hh"
 #include "operations.hh"
 
+// Don't fuse multiply and add in this file, even if the optimization rules would
+// normally allow it. It will result in material differences to results.
+// Not supported in GCC, see https://gcc.gnu.org/bugzilla/show_bug.cgi?id=20785
+// There, we rely on CMake to get this right.
+#ifndef __GNUC__
+#   pragma STDC FP_CONTRACT OFF
+#endif
 
 #define RET_IF_ZERO(_x) if(!(_x)) return NULL
 
@@ -458,8 +465,8 @@ LSLConstant *TailslideOperationBehavior::operation(
           nv[1] = value->y - ov->y;
           nv[2] = value->z - ov->z;
           break;
-        case '*':
-          return _mAllocator->newTracked<LSLFloatConstant>((value->x * ov->z) + (value->y * ov->y) + (value->z * ov->x));
+        case '*':           // dot product
+          return _mAllocator->newTracked<LSLFloatConstant>((value->x * ov->x) + (value->y * ov->y) + (value->z * ov->z));
         case '%':           // cross product
           nv[0] = (value->y * ov->z) - (value->z * ov->y);
           nv[1] = (value->z * ov->x) - (value->x * ov->z);

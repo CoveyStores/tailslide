@@ -260,6 +260,14 @@ TEST_CASE("fpinc.lsl") {
   checkPrettyPrintOutput("fpinc.lsl", ctx, pretty_ctx);
 }
 
+TEST_CASE("vector_products.lsl") {
+  OptimizationOptions ctx {
+      .fold_constants = true,
+  };
+  PrettyPrintOpts pretty_ctx {};
+  checkPrettyPrintOutput("vector_products.lsl", ctx, pretty_ctx);
+}
+
 TEST_CASE("key_inlining.lsl") {
   OptimizationOptions ctx {
       .fold_constants = true,
