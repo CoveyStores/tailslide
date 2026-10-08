@@ -1,3 +1,4 @@
+#include <cctype>
 #include <cmath>
 #include <string>
 #include <set>
@@ -580,7 +581,38 @@ LSLConstant *TailslideOperationBehavior::cast(LSLType *to_type, LSLConstant *cv,
   return new_cv;
 }
 
-
+// strtoul() as it behaves on a 32-bit host, which is what the VMs' string->integer
+// casts do: past 0xFFFFFFFF it saturates (-1 once signed) rather than wrapping.
+// Also doesn't depend on the current locale like strtoul() does.
+static S32 strtoul32(const char *text, int base) {
+  const char *at = text;
+  while (*at == ' ' || (*at >= '\t' && *at <= '\r'))
+    ++at;
+  const bool negative = *at == '-';
+  if (*at == '+' || *at == '-')
+    ++at;
+  if (base == 16 && at[0] == '0' && (at[1] == 'x' || at[1] == 'X') && isxdigit((unsigned char)at[2]))
+    at += 2;
+  unsigned long long value = 0;
+  bool past = false;
+  for (;; ++at) {
+    int digit;
+    if (*at >= '0' && *at <= '9')
+      digit = *at - '0';
+    else if (base == 16 && isxdigit((unsigned char)*at))
+      digit = tolower((unsigned char)*at) - 'a' + 10;
+    else
+      break;
+    value = value * (unsigned long long)base + (unsigned long long)digit;
+    if (value > 0xFFFFFFFFull) {
+      past = true;
+      value = 0xFFFFFFFFull;
+    }
+  }
+  if (past)
+    return -1;
+  return (S32)(negative ? 0u - (unsigned int)value : (unsigned int)value);
+}
 
 LSLConstant *TailslideOperationBehavior::cast(LSLType *to_type, LSLStringConstant *cv) {
   auto *v = cv->getValue();
@@ -592,9 +624,7 @@ LSLConstant *TailslideOperationBehavior::cast(LSLType *to_type, LSLStringConstan
       // This check is safe because `cv` must be a null terminated string.
       if (v[0] == '0' && (v[1] == 'x' || v[1] == 'X'))
         base = 16;
-      // This strtoul is weird in that we're using a signed int, but it matches
-      // the behavior of upstream, so whatever.
-      return _mAllocator->newTracked<LSLIntegerConstant>((S32) strtoul(v, nullptr, base));
+      return _mAllocator->newTracked<LSLIntegerConstant>(strtoul32(v, base));
     }
     case LST_FLOATINGPOINT: {
       // We intentionally truncate precision here to match Mono
