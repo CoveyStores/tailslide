@@ -23,7 +23,7 @@ bool ConstantExpressionSimplifier::extractConstantCoordComponents(
     if (const_val->getIType() != LST_FLOATINGPOINT)
       return false;
 
-    out_values[idx++] = ((LSLFloatConstant *)const_val)->getValue();
+    out_values[idx++] = (float)((LSLFloatConstant *)const_val)->getValue();
   }
 
   return true;

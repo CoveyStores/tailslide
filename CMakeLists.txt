@@ -226,6 +226,16 @@ if (NOT MSVC)
   )
 endif()
 
+if (MSVC)
+  # Flex's skeleton defines INT8_MIN and friends itself unless <stdint.h> came first;
+  # MSVC's <stdint.h> then warns that it redefines them (C4005).
+  set_source_files_properties(
+    ${LSLMINI_SCANNER}
+    PROPERTIES
+    COMPILE_OPTIONS "/FIstdint.h"
+  )
+endif()
+
 set_target_properties(libtailslide PROPERTIES OUTPUT_NAME tailslide)
 if (NOT WIN32 AND NOT TAILSLIDE_FUZZER_INSTRUMENTATION)
   add_definitions("-fPIC")

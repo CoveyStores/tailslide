@@ -11,7 +11,9 @@
 // normally allow it. It will result in material differences to results.
 // Not supported in GCC, see https://gcc.gnu.org/bugzilla/show_bug.cgi?id=20785
 // There, we rely on CMake to get this right.
-#ifndef __GNUC__
+#if defined(_MSC_VER)
+#   pragma fp_contract (off)
+#elif !defined(__GNUC__)
 #   pragma STDC FP_CONTRACT OFF
 #endif
 
