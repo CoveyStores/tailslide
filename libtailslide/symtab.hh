@@ -119,6 +119,8 @@ class LSLSymbolTable: public TrackableObject {
     explicit LSLSymbolTable(ScriptContext *ctx, LSLSymbolTableType symtab_type)
       : TrackableObject(ctx), _mSymbolTableType(symtab_type) {};
     LSLSymbol *lookup( const char *name, LSLSymbolType type = SYM_ANY );
+    // Every symbol of this name and type: builtins lists for other grids can overload a function
+    std::vector<LSLSymbol *> lookupAll( const char *name, LSLSymbolType type = SYM_ANY );
     void            define( LSLSymbol *symbol );
     bool            remove( LSLSymbol *symbol );
     void            checkSymbols();

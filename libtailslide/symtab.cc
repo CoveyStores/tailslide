@@ -29,6 +29,16 @@ LSLSymbol *LSLSymbolTable::lookup(const char *name, LSLSymbolType type) {
   return nullptr;
 }
 
+std::vector<LSLSymbol *> LSLSymbolTable::lookupAll(const char *name, LSLSymbolType type) {
+  std::vector<LSLSymbol *> found;
+  auto sym_range = _mSymbols.equal_range(name);
+  for (auto it = sym_range.first; it != sym_range.second; ++it) {
+    if (type == SYM_ANY || type == it->second->getSymbolType())
+      found.push_back(it->second);
+  }
+  return found;
+}
+
 void LSLSymbolTable::checkSymbols() {
   for (auto &symbol: _mSymbols) {
     LSLSymbol *sym = symbol.second;

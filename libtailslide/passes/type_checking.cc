@@ -269,7 +269,8 @@ static bool validate_func_arg_spec(
     LSLIdentifier *id,
     LSLASTNode *func_node,
     LSLASTNode *params,
-    LSLParamList *function_decl
+    LSLParamList *function_decl,
+    bool report = true
 ) {
   bool is_event_handler = func_node->getNodeType() == NODE_EVENT_HANDLER;
 
@@ -288,7 +289,7 @@ static bool validate_func_arg_spec(
       param_compatible = passed_param_id->getType()->canCoerce(declared_param_id->getType());
 
     if (!param_compatible) {
-      NODE_ERROR(func_node, is_event_handler ? E_ARGUMENT_WRONG_TYPE_EVENT : E_ARGUMENT_WRONG_TYPE,
+      if (report) NODE_ERROR(func_node, is_event_handler ? E_ARGUMENT_WRONG_TYPE_EVENT : E_ARGUMENT_WRONG_TYPE,
                  passed_param_id->getType()->getNodeName().c_str(),
                  param_num,
                  id->getName(),
@@ -303,10 +304,10 @@ static bool validate_func_arg_spec(
   }
 
   if (passed_param_id != nullptr) {
-    NODE_ERROR(func_node, is_event_handler ? E_TOO_MANY_ARGUMENTS_EVENT : E_TOO_MANY_ARGUMENTS, id->getName());
+    if (report) NODE_ERROR(func_node, is_event_handler ? E_TOO_MANY_ARGUMENTS_EVENT : E_TOO_MANY_ARGUMENTS, id->getName());
     return false;
   } else if (declared_param_id != nullptr) {
-    NODE_ERROR(func_node, is_event_handler ? E_TOO_FEW_ARGUMENTS_EVENT : E_TOO_FEW_ARGUMENTS, id->getName());
+    if (report) NODE_ERROR(func_node, is_event_handler ? E_TOO_FEW_ARGUMENTS_EVENT : E_TOO_FEW_ARGUMENTS, id->getName());
     return false;
   }
   return true;
@@ -321,6 +322,22 @@ bool TypeCheckVisitor::visit(LSLFunctionExpression *func_expr) {
   if (sym == nullptr) {
     func_expr->setType(TYPE(LST_ERROR));
     return true;
+  }
+
+  // A grid's builtins list may overload a function (OpenSimulator's osNpcCreate takes 4 or 5
+  // arguments): use the definition the arguments fit, or report against the first one.
+  if (sym->getSubType() == SYM_BUILTIN) {
+    auto overloads = func_expr->mContext->builtins->lookupAll(id->getName(), SYM_FUNCTION);
+    if (overloads.size() > 1) {
+      for (auto *overload : overloads) {
+        if (validate_func_arg_spec(id, func_expr, func_expr->getArguments(), overload->getFunctionDecl(), false)) {
+          id->setSymbol(overload);
+          id->setType(overload->getType());
+          func_expr->setType(overload->getType());
+          return true;
+        }
+      }
+    }
   }
 
   validate_func_arg_spec(id, func_expr, func_expr->getArguments(), sym->getFunctionDecl());
