@@ -59,6 +59,19 @@ cmake -G"Visual Studio 17 2022" ..
 cmake --build .
 ```
 
+# Other grids
+
+By default Tailslide checks scripts against the Second Life functions, constants and events
+built in from `builtins.txt`. To check against another grid, such as an OpenSimulator grid
+with OSSL functions, give it that grid's own list in the same format:
+
+```
+tailslide --lint --builtins my-grid.txt script.lsl
+```
+
+The file replaces the built-in list, so it needs every function, constant and event the grid
+has. Tailslide stops with an error if the file can't be read or has a line it can't parse.
+
 # Tech Overview
 
 ## Parsing

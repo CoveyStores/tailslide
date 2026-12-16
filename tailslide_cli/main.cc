@@ -31,6 +31,9 @@ int main(int argc, char **argv) {
   options.add_options("General")
       ("help", "Show this message")
       ("version", "Display the banner and current version of Tailslide")
+      ("builtins", "Load functions, constants and events from this file (builtins.txt format) "
+                   "instead of the built-in Second Life list, e.g. an OpenSimulator grid profile",
+       cxxopts::value<std::string>())
   ;
 
   options.add_options("Obfuscation")
@@ -135,7 +138,13 @@ int main(int argc, char **argv) {
       pretty_opts.show_unmangled = false;
     }
   }
-  tailslide_init_builtins(nullptr);
+  if (vm.count("builtins")) {
+    // A grid profile's list must load cleanly, or the lint would be against the wrong list
+    if (!tailslide_init_builtins(vm["builtins"].as<std::string>().c_str()))
+      return 1;
+  } else {
+    tailslide_init_builtins(nullptr);
+  }
   // set up the allocator and logger
   ScopedScriptParser parser(nullptr);
   Logger *logger = &parser.logger;
